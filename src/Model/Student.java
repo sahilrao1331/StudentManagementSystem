@@ -1,25 +1,72 @@
+
 package Model;
 
 public class Student {
+
     private int studentId;
     String studentName;
     int age;
     String email;
+
     static int studentCount;
-    static int count=0;
+    static int count = 0;
 
+    public Student() {
+        throw new IllegalArgumentException("Invalid Details");
+    }
 
-  public Student(String studentName, int age, String email)
-    {
-        this.studentName = studentName;
-        this.age = age;
-        this.email = email;
+    public Student(String studentName) {
+        throw new IllegalArgumentException("Please enter student age");
+    }
+
+    public Student(String studentName, int age) {
+        this(studentName, age, "");
+    }
+
+    public Student(String studentName, int age, String email) {
+
+        if (validateName(studentName)) {
+            this.studentName = studentName;
+        } else {
+            throw new IllegalArgumentException("Invalid Student Name");
+        }
+
+        if (validateAge(age)) {
+            this.age = age;
+        } else {
+            throw new IllegalArgumentException("Invalid Age");
+        }
+
+        if (email == null || email.isEmpty() || validateEmail(email)) {
+            this.email = email;
+        } else {
+            throw new IllegalArgumentException("Invalid Email");
+        }
+
         this.studentId = ++count;
+        studentCount++;
+    }
+
+    private boolean validateAge(int age) {
+        return age >= 18 && age <= 25;
+    }
+
+    private boolean validateName(String name) {
+        return name != null && name.length() > 5;
+    }
+
+    private boolean validateEmail(String email) {
+        return email.contains("@")
+                && email.contains(".com")
+                && email.indexOf("@") < email.indexOf(".com");
     }
 
     @Override
     public String toString() {
-      return "Roll No:"+ studentId + "\nStudent Name: "  + studentName + "\nStudent Age:" + age + "\nStudent Email:" + email;
+        return "Roll No:" + studentId
+                + "\nStudent Name: " + studentName
+                + "\nStudent Age:" + age
+                + "\nStudent Email:" + email;
     }
 
     public String getStudentName() {
@@ -47,16 +94,26 @@ public class Student {
     }
 
     public void setStudentName(String studentName) {
-        this.studentName = studentName;
+        if (validateName(studentName)) {
+            this.studentName = studentName;
+        } else {
+            throw new IllegalArgumentException("Invalid Student Name");
+        }
     }
 
     public void setAge(int age) {
-        this.age = age;
+        if (validateAge(age)) {
+            this.age = age;
+        } else {
+            throw new IllegalArgumentException("Invalid Age");
+        }
     }
 
     public void setEmail(String email) {
-        this.email = email;
+        if (email == null || email.isEmpty() || validateEmail(email)) {
+            this.email = email;
+        } else {
+            throw new IllegalArgumentException("Invalid Email");
+        }
     }
-
-
 }
