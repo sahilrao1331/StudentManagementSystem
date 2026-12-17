@@ -47,6 +47,10 @@ public class Student {
         studentCount++;
     }
 
+    public static void setStudentCount(int i) {
+        studentCount = i;
+    }
+
     private boolean validateAge(int age) {
         return age >= 18 && age <= 25;
     }

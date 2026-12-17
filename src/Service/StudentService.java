@@ -1,6 +1,7 @@
 package Service;
 import java.util.Scanner;
 import Model.Student;
+import Model.Student;
 
 import java.util.ArrayList;
 
@@ -48,6 +49,7 @@ public static void updateStudent(){
             }
             catch(Exception e){
                 System.out.println(e.getMessage());
+                return;
             }
             System.out.println("Enter Student Age:");
             int age= InputUtil.input.nextInt();
@@ -56,6 +58,7 @@ public static void updateStudent(){
             }
             catch(Exception e){
                 System.out.println(e.getMessage());
+                return;
             }
             System.out.println("Enter Student Email:");
             String email= InputUtil.input.next();
@@ -64,6 +67,7 @@ public static void updateStudent(){
             }
             catch(Exception e){
                 System.out.println(e.getMessage());
+                return;
             }
             System.out.println("Student with details -> name:" +name +", age:" + age + ", email:"+ email + " has been Updated successfully!");
             return;
@@ -78,6 +82,7 @@ public static void deleteStudent(){
     for(Student s:students){
         if(s.getStudentId()==rollNo){
             students.remove(s);
+            Student.setStudentCount(Student.getStudentCount()-1);
             System.out.println("Student deleted successfully!");
             return;
         }
