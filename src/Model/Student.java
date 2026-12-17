@@ -3,7 +3,7 @@ package Model;
 
 public class Student {
 
-    private int studentId;
+    private final int studentId;
     String studentName;
     int age;
     String email;
@@ -52,7 +52,7 @@ public class Student {
     }
 
     private boolean validateName(String name) {
-        return name != null && name.length() > 5;
+        return name != null && name.length() >= 5;
     }
 
     private boolean validateEmail(String email) {
@@ -63,7 +63,7 @@ public class Student {
 
     @Override
     public String toString() {
-        return "Roll No:" + studentId
+        return "Roll No:" + this.getStudentId()
                 + "\nStudent Name: " + studentName
                 + "\nStudent Age:" + age
                 + "\nStudent Email:" + email;
