@@ -6,14 +6,14 @@ import java.util.ArrayList;
 
 public class StudentService {
   private static ArrayList<Student> students = new ArrayList<>();
-   static Scanner sc = new Scanner(System.in);
+
 public static void registerStudent(){
     System.out.println("Enter your student name:");
-    String name= sc.next();
+    String name= InputUtil.input.next();;
     System.out.println("Enter your student age:");
-    int age= sc.nextInt();
+    int age= InputUtil.input.nextInt();
     System.out.println("Enter your student email:");
-    String email= sc.next();
+    String email= InputUtil.input.next();
     try{
         Student student = new Student(name,age,email);
         students.add(student);
@@ -38,11 +38,11 @@ for(Student s:students){
 
 public static void updateStudent(){
     System.out.println("Enter Student Roll No:");
-    int rollNo= sc.nextInt();
+    int rollNo= InputUtil.input.nextInt();
     for(Student s:students){
         if(s.getStudentId()==rollNo){
             System.out.println("Enter Student Name:");
-            String name= sc.next();
+            String name= InputUtil.input.next();
             try {
                 s.setStudentName(name);
             }
@@ -50,7 +50,7 @@ public static void updateStudent(){
                 System.out.println(e.getMessage());
             }
             System.out.println("Enter Student Age:");
-            int age= sc.nextInt();
+            int age= InputUtil.input.nextInt();
             try {
                 s.setAge(age);
             }
@@ -58,7 +58,7 @@ public static void updateStudent(){
                 System.out.println(e.getMessage());
             }
             System.out.println("Enter Student Email:");
-            String email= sc.next();
+            String email= InputUtil.input.next();
             try {
                 s.setEmail(email);
             }
@@ -74,7 +74,7 @@ public static void updateStudent(){
 }
 public static void deleteStudent(){
     System.out.println("Enter Student Roll No:");
-    int rollNo= sc.nextInt();
+    int rollNo= InputUtil.input.nextInt();
     for(Student s:students){
         if(s.getStudentId()==rollNo){
             students.remove(s);
@@ -86,7 +86,7 @@ public static void deleteStudent(){
 }
 public static void searchStudent(){
     System.out.println("Enter Student Roll No:");
-    int rollNo= sc.nextInt();
+    int rollNo= InputUtil.input.nextInt();
     for(Student s:students){
         if(s.getStudentId()==rollNo){
             System.out.println(s.toString());
