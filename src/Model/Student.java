@@ -4,12 +4,12 @@ package Model;
 public class Student {
 
     private final int studentId;
-    String studentName;
-    int age;
-    String email;
+    private String studentName;
+    private int age;
+    private String email;
 
-    static int studentCount;
-    static int count = 0;
+    private static int studentCount;
+    private static int count = 0;
 
     public Student() {
         throw new IllegalArgumentException("Invalid Details");
@@ -44,11 +44,14 @@ public class Student {
         }
 
         this.studentId = ++count;
-        studentCount++;
+        incrementStudentCount();
     }
 
-    public static void setStudentCount(int i) {
-        studentCount = i;
+    public static void decrementStudentCount() {
+        studentCount--;
+    }
+    public static void incrementStudentCount() {
+        studentCount++;
     }
 
     private boolean validateAge(int age) {

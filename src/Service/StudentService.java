@@ -1,7 +1,6 @@
 package Service;
 import java.util.Scanner;
 import Model.Student;
-import Model.Student;
 
 import java.util.ArrayList;
 
@@ -10,7 +9,7 @@ public class StudentService {
 
 public static void registerStudent(){
     System.out.println("Enter your student name:");
-    String name= InputUtil.input.next();;
+    String name= InputUtil.input.next();
     System.out.println("Enter your student age:");
     int age= InputUtil.input.nextInt();
     System.out.println("Enter your student email:");
@@ -20,7 +19,7 @@ public static void registerStudent(){
         students.add(student);
         System.out.println("Student with details -> name:" +name +", age:" + age + ", email:"+ email + " has been registered successfully!");
     }
-    catch(Exception e){
+    catch(IllegalArgumentException e){
         System.out.println(e.getMessage());
     }
 
@@ -29,6 +28,7 @@ public static void viewAllStudent(){
     if(Student.getStudentCount()==0)
     {
         System.out.println("There is currently zero student");
+        return;
     }
     System.out.println("All Student Details:");
 for(Student s:students){
@@ -47,7 +47,7 @@ public static void updateStudent(){
             try {
                 s.setStudentName(name);
             }
-            catch(Exception e){
+            catch(IllegalArgumentException e){
                 System.out.println(e.getMessage());
                 return;
             }
@@ -56,7 +56,7 @@ public static void updateStudent(){
             try {
                 s.setAge(age);
             }
-            catch(Exception e){
+            catch(IllegalArgumentException e){
                 System.out.println(e.getMessage());
                 return;
             }
@@ -65,7 +65,7 @@ public static void updateStudent(){
             try {
                 s.setEmail(email);
             }
-            catch(Exception e){
+            catch(IllegalArgumentException e){
                 System.out.println(e.getMessage());
                 return;
             }
@@ -82,7 +82,7 @@ public static void deleteStudent(){
     for(Student s:students){
         if(s.getStudentId()==rollNo){
             students.remove(s);
-            Student.setStudentCount(Student.getStudentCount()-1);
+            Student.decrementStudentCount();
             System.out.println("Student deleted successfully!");
             return;
         }
