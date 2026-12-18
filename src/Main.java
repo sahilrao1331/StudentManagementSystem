@@ -12,18 +12,17 @@ public class Main {
 
         while(true){
             System.out.println("Select an option:");
-            System.out.println("1. Register Student");
-            System.out.println("2. View All Students");
-            System.out.println("3. Search Student");
-            System.out.println("4. Update Student");
-            System.out.println("5. Delete Student");
-            System.out.println("6. Exit");
+            System.out.println("1. Student Management");
+            System.out.println("2. Teacher Management");
+            System.out.println("3. Person Directory");
+            System.out.println("4. Admin Dashboard");
+            System.out.println("5. Exit");
             System.out.print("Enter your choice: ");
             int choice= InputUtil.input.nextInt();
             switch (choice)
             {
                 case 1:
-                    registerStudent();
+                    studentDashboard();
                     break;
                 case 2:
                     viewAllStudent();

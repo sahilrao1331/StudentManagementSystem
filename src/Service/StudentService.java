@@ -7,6 +7,51 @@ import java.util.ArrayList;
 public class StudentService {
   private static ArrayList<Student> students = new ArrayList<>();
 
+  public static void studentDashboard(){
+      System.out.println();
+      System.out.println("============================================================================");
+      System.out.println("                       Student Management Dashboard                         ");
+      System.out.println("============================================================================");
+
+      while(true){
+          System.out.println("Select an option:");
+          System.out.println("1. Register Student");
+          System.out.println("2. View All Students");
+          System.out.println("3. Search Student");
+          System.out.println("4. Update Student");
+          System.out.println("5. Delete Student");
+          System.out.println("6. Exit");
+          System.out.print("Enter your choice: ");
+          int choice= InputUtil.input.nextInt();
+          switch (choice)
+          {
+              case 1:
+                  registerStudent();
+                  break;
+              case 2:
+                  viewAllStudent();
+                  break;
+              case 3:
+                  searchStudent();
+                  break;
+              case 4:
+                  updateStudent();
+                  break;
+              case 5:
+                  deleteStudent();
+                  break;
+              case 6:
+                  System.out.println("Bye, thanks for using!");
+                  System.exit(0);
+              default:
+                  System.out.println("Invalid choice");
+                  break;
+          }
+
+
+      }
+  }
+
 public static void registerStudent(){
     System.out.println("Enter your student name:");
     String name= InputUtil.input.next();
