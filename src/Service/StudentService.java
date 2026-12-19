@@ -1,68 +1,45 @@
 package Service;
 import java.util.Scanner;
+
+import Enums.StudentStatus;
 import Model.Student;
 
 import java.util.ArrayList;
 
 public class StudentService {
-  private static ArrayList<Student> students = new ArrayList<>();
+  private final static ArrayList<Student> students = new ArrayList<>();
 
-  public static void studentDashboard(){
-      System.out.println();
-      System.out.println("============================================================================");
-      System.out.println("                       Student Management Dashboard                         ");
-      System.out.println("============================================================================");
-
-      while(true){
-          System.out.println("Select an option:");
-          System.out.println("1. Register Student");
-          System.out.println("2. View All Students");
-          System.out.println("3. Search Student");
-          System.out.println("4. Update Student");
-          System.out.println("5. Delete Student");
-          System.out.println("6. Exit");
-          System.out.print("Enter your choice: ");
-          int choice= InputUtil.input.nextInt();
-          switch (choice)
-          {
-              case 1:
-                  registerStudent();
-                  break;
-              case 2:
-                  viewAllStudent();
-                  break;
-              case 3:
-                  searchStudent();
-                  break;
-              case 4:
-                  updateStudent();
-                  break;
-              case 5:
-                  deleteStudent();
-                  break;
-              case 6:
-                  System.out.println("Bye, thanks for using!");
-                  System.exit(0);
-              default:
-                  System.out.println("Invalid choice");
-                  break;
-          }
-
-
-      }
-  }
+public static String getStudentNameInputs(){
+    System.out.println("Enter your student name:");
+    return InputUtil.input.next();
+}
+public static int getStudentAgeInputs(){
+    System.out.println("Enter your student age:");
+    return InputUtil.input.nextInt();
+}
+public static String getStudentEmailInputs(){
+    System.out.println("Enter your student email:");
+    return InputUtil.input.next();
+}
+public static String getStudentCourseInputs(){
+    System.out.println("Enter your student course:");
+    return InputUtil.input.next();
+}
+public static StudentStatus getStudentStatusInputs(){
+    System.out.println("Enter Student Status:");
+    String status= InputUtil.input.next();
+    return StudentStatus.valueOf(status);
+}
+public static int getStudentIDInputs(){
+    System.out.println("Enter Student ID:");
+    return InputUtil.input.nextInt();
+}
 
 public static void registerStudent(){
-    System.out.println("Enter your student name:");
-    String name= InputUtil.input.next();
-    System.out.println("Enter your student age:");
-    int age= InputUtil.input.nextInt();
-    System.out.println("Enter your student email:");
-    String email= InputUtil.input.next();
     try{
-        Student student = new Student(name,age,email);
+        Student student = new Student(getStudentNameInputs(),getStudentAgeInputs(),getStudentEmailInputs(),getStudentCourseInputs());
         students.add(student);
-        System.out.println("Student with details -> name:" +name +", age:" + age + ", email:"+ email + " has been registered successfully!");
+        System.out.println("Student with details -> name:" +student.getName() +", age:" + student.getAge() + ", email:"+ student.getEmail() + ", Course:"+ student.getCourse() +" has been registered successfully!");
     }
     catch(IllegalArgumentException e){
         System.out.println(e.getMessage());
@@ -76,45 +53,22 @@ public static void viewAllStudent(){
         return;
     }
     System.out.println("All Student Details:");
-for(Student s:students){
-    System.out.println(s.toString());
-    System.out.println();
-}
+    for(Student s:students){
+        System.out.println(s.toString());
+        System.out.println();
+    }
 }
 
 public static void updateStudent(){
-    System.out.println("Enter Student Roll No:");
-    int rollNo= InputUtil.input.nextInt();
-    for(Student s:students){
-        if(s.getStudentId()==rollNo){
-            System.out.println("Enter Student Name:");
-            String name= InputUtil.input.next();
-            try {
-                s.setName(name);
-            }
-            catch(IllegalArgumentException e){
-                System.out.println(e.getMessage());
-                return;
-            }
-            System.out.println("Enter Student Age:");
-            int age= InputUtil.input.nextInt();
-            try {
-                s.setAge(age);
-            }
-            catch(IllegalArgumentException e){
-                System.out.println(e.getMessage());
-                return;
-            }
-            System.out.println("Enter Student Email:");
-            String email= InputUtil.input.next();
-            try {
-                s.setEmail(email);
-            }
-            catch(IllegalArgumentException e){
-                System.out.println(e.getMessage());
-                return;
-            }
-            System.out.println("Student with details -> name:" +name +", age:" + age + ", email:"+ email + " has been Updated successfully!");
+    int rollNo= getStudentIDInputs();
+    for (int i = 0; i < students.size(); i++) {
+        Student s = students.get(i);
+        if (s.getStudentId() == rollNo) {
+            s.setName(getStudentNameInputs());
+            s.setAge(getStudentAgeInputs());
+            s.setEmail(getStudentEmailInputs());
+            s.setCourse(getStudentCourseInputs());
+            s.setStatus(getStudentStatusInputs());
             return;
         }
     }
@@ -134,17 +88,40 @@ public static void deleteStudent(){
     }
     System.out.println("Student Not Found");
 }
-public static void searchStudent(){
-    System.out.println("Enter Student Roll No:");
-    int rollNo= InputUtil.input.nextInt();
+public static void searchStudentByRollNo(){
+    int rollNo= getStudentIDInputs();
     for(Student s:students){
         if(s.getStudentId()==rollNo){
-            System.out.println(s.toString());
+            System.out.println(s);
             return;
         }
     }
     System.out.println("Student Not Found");
 
+}
+
+public static void searchStudentByName(){
+    String name= getStudentNameInputs();
+    boolean flag = false;
+    for(Student s:students){
+        if(s.getName().equals(name)){
+            System.out.println(s);
+            flag=true;
+        }
+    }
+    if(!flag) {
+        System.out.println("Student Not Found");
+    }
+}
+
+public static void studentByStatus()
+{
+    StudentStatus status= getStudentStatusInputs();
+    for(Student s:students){
+        if (s.getStatus() == status){
+            System.out.println(s);
+        }
+    }
 }
 
 public static class InputUtil{

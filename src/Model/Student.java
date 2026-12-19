@@ -6,11 +6,7 @@ import java.util.List;
 public class Student extends Person {
 
     private final int studentId;
-    private String Course;
     private StudentStatus status;
-
-
-
     private static int studentCount;
     private static int count = 0;
     private String course;
@@ -60,9 +56,10 @@ public class Student extends Person {
     @Override
     public String toString() {
         return "Roll No:" + this.getStudentId()
-                + "\nStudent Name: " + getName()
-                + "\nStudent Age:" + getAge()
-                + "\nStudent Email:" + getEmail();
+                + "\nName: " + getName()
+                + "\nAge:" + getAge()
+                + "\nEmail:" + getEmail()
+                + "\nCourse" + getCourse();
     }
 
     public static int getStudentCount() {
