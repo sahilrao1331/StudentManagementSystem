@@ -3,5 +3,6 @@ package Enums;
 public enum StudentStatus {
     Active,
     Inactive,
-    Suspended;
+    Suspended,
+    Graduated;
 }

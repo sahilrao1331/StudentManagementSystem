@@ -59,7 +59,8 @@ public class Student extends Person {
                 + "\nName: " + getName()
                 + "\nAge:" + getAge()
                 + "\nEmail:" + getEmail()
-                + "\nCourse" + getCourse();
+                + "\nCourse" + getCourse()
+                + "\nStatus:" + getStatus();
     }
 
     public static int getStudentCount() {

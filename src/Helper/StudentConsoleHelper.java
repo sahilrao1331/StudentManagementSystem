@@ -42,6 +42,7 @@ public class StudentConsoleHelper {
                     break;
                 case 7:
                     studentByStatus();
+                    break;
                 case 8:
                     System.out.println("Bye, thanks for using!");
                     System.exit(0);
