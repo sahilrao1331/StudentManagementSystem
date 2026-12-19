@@ -1,5 +1,6 @@
 import static Service.StudentService.*;
 import static Helper.StudentConsoleHelper.*;
+import static Helper.TeacherConsoleHelper.*;
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
@@ -24,7 +25,7 @@ public class Main {
                     studentDashboard();
                     break;
                 case 2:
-                    viewAllStudent();
+                    teacherDashboard();
                     break;
                 case 3:
                     searchStudentByName();
