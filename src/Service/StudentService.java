@@ -90,7 +90,7 @@ public static void updateStudent(){
             System.out.println("Enter Student Name:");
             String name= InputUtil.input.next();
             try {
-                s.setStudentName(name);
+                s.setName(name);
             }
             catch(IllegalArgumentException e){
                 System.out.println(e.getMessage());
@@ -150,6 +150,5 @@ public static void searchStudent(){
 public static class InputUtil{
     public final static Scanner input = new Scanner(System.in);
 }
-
 
 }

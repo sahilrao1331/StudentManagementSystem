@@ -6,33 +6,33 @@ import java.util.List;
 public class Student extends Person {
 
     private final int studentId;
-    private ArrayList<String> Courses;
+    private String Course;
     private StudentStatus status;
 
 
 
     private static int studentCount;
     private static int count = 0;
+    private String course;
 
-    public Student(String studentName, int age) {
-        this(studentName, age, "");
+    public Student(String studentName, int age, String course) {
+        this(studentName, age, "",course);
     }
 
-    public Student(String name, int age, String email) {
-        super(name,email);
-        setAge(validateAge(age));
+    public Student(String name, int age, String email,String course) {
+        super(name,validateAge(age),email);
         this.studentId = ++count;
-        this.Courses = new ArrayList<>(List.of("Hindi","English","Math","Physics","Chemistry"));
-        status=StudentStatus.Active;
+        setCourse(course);
+        setStatus(StudentStatus.Active);
         incrementStudentCount();
     }
 
-    public ArrayList<String> getCourses() {
-        return Courses;
+    public String getCourse() {
+        return course;
     }
 
-    public void addCourses(String course) {
-        Courses.add(course);
+    public void setCourse(String course) {
+        this.course = course;
     }
 
     public StudentStatus getStatus() {
@@ -50,7 +50,7 @@ public class Student extends Person {
         studentCount++;
     }
 
-    private int validateAge(int age) {
+    private static int validateAge(int age) {
      if(age < 18 || age > 25)
          throw new IllegalArgumentException("Invalid Age");
      else

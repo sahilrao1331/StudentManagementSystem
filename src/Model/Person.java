@@ -8,11 +8,12 @@ abstract public class Person {
     private static int count=0;
     private static int personCount=0;
 
-    Person(String name, String email) {
-        personId=++count;
-        this.name = name;
-        this.email = email;
+    Person(String name,int age, String email) {
+        setName(name);
+        setAge(age);
+        setEmail(email);
         incrementPersonCount();
+        personId=++count;
     }
 
     public void incrementPersonCount()
@@ -37,7 +38,7 @@ abstract public class Person {
     }
 
     public void setName(String name) {
-        this.name = name;
+        this.name = validateName(name);
     }
 
     public int getAge() {
@@ -70,7 +71,10 @@ abstract public class Person {
     }
 
     private String validateEmail(String email) {
-        if (email == null || !email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+        if (email == null || email.isBlank()) {
+            return "";
+        }
+        if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
             throw new IllegalArgumentException("Invalid Email");
         }
         return email;
