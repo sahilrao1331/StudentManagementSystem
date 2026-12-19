@@ -46,7 +46,7 @@ public static void registerStudent(){
     }
 
 }
-public static void viewAllStudent(){
+public static void viewAllStudents(){
     if(Student.getStudentCount()==0)
     {
         System.out.println("There is currently zero student");
@@ -90,18 +90,31 @@ public static void deleteStudent(){
 }
 public static void searchStudentByRollNo(){
     int rollNo= getStudentIDInputs();
+    if (!searchStudentById(rollNo)) {
+        System.out.println("Student Not Found");
+    }
+}
+
+public static boolean searchStudentById(int studentId){
     for(Student s:students){
-        if(s.getStudentId()==rollNo){
+        if(s.getStudentId()==studentId){
             System.out.println(s);
-            return;
+            return true;
         }
     }
-    System.out.println("Student Not Found");
-
+    return false;
 }
+
 
 public static void searchStudentByName(){
     String name= getStudentNameInputs();
+    if(!searchStudentByName(name))
+        {
+        System.out.println("Student Not Found");
+        }
+}
+
+public static boolean searchStudentByName(String name){
     boolean flag = false;
     for(Student s:students){
         if(s.getName().equals(name)){
@@ -109,9 +122,7 @@ public static void searchStudentByName(){
             flag=true;
         }
     }
-    if(!flag) {
-        System.out.println("Student Not Found");
-    }
+    return flag;
 }
 
 public static void studentByStatus()
@@ -122,6 +133,32 @@ public static void studentByStatus()
             System.out.println(s);
         }
     }
+}
+
+public static void searchStudentByEmail(){
+    String email= getStudentEmailInputs();
+    if(searchStudentByEmail(email)){
+        System.out.println("Student Not Found");
+    }
+}
+public static boolean searchStudentByEmail(String email){
+    boolean flag=false;
+    for(Student s:students){
+        if(s.getEmail().equals(email)){
+            System.out.println(s);
+            flag=true;
+        }
+    }
+    return flag;
+}
+
+public static int searchIfStudentExistsWithPersonID(int personId){
+    for(Student s:students){
+        if(s.getPersonId()==personId){
+            return s.getStudentId();
+        }
+    }
+    return -1;
 }
 
 public static class InputUtil{

@@ -26,7 +26,7 @@ public class StudentConsoleHelper {
                     registerStudent();
                     break;
                 case 2:
-                    viewAllStudent();
+                    viewAllStudents();
                     break;
                 case 3:
                     searchStudentByRollNo();

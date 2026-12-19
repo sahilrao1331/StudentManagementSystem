@@ -47,7 +47,7 @@ public class TeacherConsoleHelper {
                     viewTeachersByStatus();
                     break;
                 case 8:
-                    searchTeachersByName();
+                    searchTeacherByName();
                     break;
                 case 9:
                     return;

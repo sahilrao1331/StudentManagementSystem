@@ -58,12 +58,18 @@ public class TeacherService {
     }
 
     public static void searchTeacherById() {
-        Teacher teacher = findTeacherById(getTeacherIdInput());
-        if (teacher == null) {
+        if (!searchTeacherById(getTeacherIdInput())) {
             System.out.println("Teacher Not Found");
-            return;
+        }
+    }
+
+    public static boolean searchTeacherById(int teacherId) {
+        Teacher teacher = findTeacherById(teacherId);
+        if (teacher == null) {
+            return false;
         }
         System.out.println(teacher);
+        return true;
     }
 
     public static void viewTeacherProfile() {
@@ -112,8 +118,14 @@ public class TeacherService {
         printTeachersByStatus(TeacherStatus.Inactive);
     }
 
-    public static void searchTeachersByName() {
+    public static void searchTeacherByName() {
         String name = getTeacherNameInput();
+        if (!searchTeacherByName(name)) {
+            System.out.println("Teacher Not Found");
+        }
+    }
+
+    public static boolean searchTeacherByName(String name) {
         boolean found = false;
         for (Teacher teacher : teachers) {
             if (teacher.getName().equals(name)) {
@@ -121,9 +133,34 @@ public class TeacherService {
                 found = true;
             }
         }
-        if (!found) {
+        return found;
+    }
+
+    public static void searchTeacherByEmail() {
+        String email = getTeacherEmailInput();
+        if (!searchTeacherByEmail(email)) {
             System.out.println("Teacher Not Found");
         }
+    }
+
+    public static boolean searchTeacherByEmail(String email) {
+        boolean found = false;
+        for (Teacher teacher : teachers) {
+            if (teacher.getEmail().equals(email)) {
+                System.out.println(teacher);
+                found = true;
+            }
+        }
+        return found;
+    }
+
+    public static int searchIfTeacherExistsWithPersonID(int personId) {
+        for (Teacher teacher : teachers) {
+            if (teacher.getPersonId() == personId) {
+                return teacher.getTeacherId();
+            }
+        }
+        return -1;
     }
 
     private static Teacher findTeacherById(int teacherId) {

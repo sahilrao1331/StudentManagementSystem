@@ -1,3 +1,5 @@
+import static Helper.PersonDirectoryHelper.personDirectory;
+import static Service.AdminService.adminDashboard;
 import static Service.StudentService.*;
 import static Helper.StudentConsoleHelper.*;
 import static Helper.TeacherConsoleHelper.*;
@@ -28,15 +30,12 @@ public class Main {
                     teacherDashboard();
                     break;
                 case 3:
-                    searchStudentByName();
+                    personDirectory();
                     break;
                 case 4:
-                    updateStudent();
+                    adminDashboard();
                     break;
                 case 5:
-                    deleteStudent();
-                    break;
-                case 6:
                     System.out.println("Bye, thanks for using!");
                     System.exit(0);
                 default:
