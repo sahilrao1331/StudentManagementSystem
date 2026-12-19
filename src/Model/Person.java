@@ -6,15 +6,22 @@ abstract public class Person {
     private int age;
     private String email;
     private static int count=0;
+    private static int personCount=0;
 
-    Person(String name, int age) {
-        this(name,age,"");
-    }
-    Person(String name, int age, String email) {
+    Person(String name, String email) {
         personId=++count;
         this.name = name;
-        this.age = age;
         this.email = email;
+        incrementPersonCount();
+    }
+
+    public void incrementPersonCount()
+    {
+        ++personCount;
+    }
+    public void  decrementPersonCount()
+    {
+        --personCount;
     }
 
     public int getPersonId() {

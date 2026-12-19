@@ -1,11 +1,12 @@
 package Model;
 import Enums.StudentStatus;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Student extends Person {
 
     private final int studentId;
-    private ArrayList<Integer> Courses;
+    private ArrayList<String> Courses;
     private StudentStatus status;
 
 
@@ -17,12 +18,29 @@ public class Student extends Person {
         this(studentName, age, "");
     }
 
-    public Student(String studentName, int age, String email) {
-        setName(studentName);
+    public Student(String name, int age, String email) {
+        super(name,email);
         setAge(validateAge(age));
-        setEmail(email);
         this.studentId = ++count;
+        this.Courses = new ArrayList<>(List.of("Hindi","English","Math","Physics","Chemistry"));
+        status=StudentStatus.Active;
         incrementStudentCount();
+    }
+
+    public ArrayList<String> getCourses() {
+        return Courses;
+    }
+
+    public void addCourses(String course) {
+        Courses.add(course);
+    }
+
+    public StudentStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(StudentStatus status) {
+        this.status = status;
     }
 
     public static void decrementStudentCount() {
