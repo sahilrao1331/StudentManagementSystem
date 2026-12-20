@@ -16,11 +16,11 @@ abstract public class Person {
         personId=++count;
     }
 
-    public void incrementPersonCount()
+    public static void incrementPersonCount()
     {
         ++personCount;
     }
-    public void  decrementPersonCount()
+    public static void  decrementPersonCount()
     {
         --personCount;
     }
@@ -55,6 +55,12 @@ abstract public class Person {
 
     public void setEmail(String email) {
         this.email =validateEmail(email);
+    }
+
+    protected void validatePersonalDetails(String name, int age, String email) {
+        validateName(name);
+        validateAge(age);
+        validateEmail(email);
     }
 
     private int validateAge(int age) {

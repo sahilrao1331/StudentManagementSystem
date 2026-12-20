@@ -6,12 +6,15 @@ import Model.Student;
 
 import java.util.ArrayList;
 
+import static Model.Person.decrementPersonCount;
+
 public class StudentService {
   private final static ArrayList<Student> students = new ArrayList<>();
 
 public static String getStudentNameInputs(){
     System.out.println("Enter your student name:");
-    return InputUtil.input.next();
+    InputUtil.input.nextLine();
+    return InputUtil.input.nextLine();
 }
 public static int getStudentAgeInputs(){
     System.out.println("Enter your student age:");
@@ -64,11 +67,17 @@ public static void updateStudent(){
     for (int i = 0; i < students.size(); i++) {
         Student s = students.get(i);
         if (s.getStudentId() == rollNo) {
-            s.setName(getStudentNameInputs());
-            s.setAge(getStudentAgeInputs());
-            s.setEmail(getStudentEmailInputs());
-            s.setCourse(getStudentCourseInputs());
-            s.setStatus(getStudentStatusInputs());
+            try {
+                String name = getStudentNameInputs();
+                int age = getStudentAgeInputs();
+                String email = getStudentEmailInputs();
+                String course = getStudentCourseInputs();
+                StudentStatus status = getStudentStatusInputs();
+                s.updateDetails(name, age, email, course, status);
+                System.out.println("Student updated successfully!");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
             return;
         }
     }
@@ -82,6 +91,7 @@ public static void deleteStudent(){
         if(s.getStudentId()==rollNo){
             students.remove(s);
             Student.decrementStudentCount();
+            decrementPersonCount();
             System.out.println("Student deleted successfully!");
             return;
         }
@@ -128,16 +138,21 @@ public static boolean searchStudentByName(String name){
 public static void studentByStatus()
 {
     StudentStatus status= getStudentStatusInputs();
+    boolean found = false;
     for(Student s:students){
         if (s.getStatus() == status){
             System.out.println(s);
+            found = true;
         }
+    }
+    if (!found) {
+        System.out.println("No students found with status: " + status);
     }
 }
 
 public static void searchStudentByEmail(){
     String email= getStudentEmailInputs();
-    if(searchStudentByEmail(email)){
+    if(!searchStudentByEmail(email)){
         System.out.println("Student Not Found");
     }
 }

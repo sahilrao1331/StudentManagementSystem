@@ -74,4 +74,14 @@ public class Student extends Person {
     public void setAge(int age) {
        super.setAge(validateAge(age));
     }
+
+    public void updateDetails(String name, int age, String email, String course, StudentStatus status) {
+        validateAge(age);
+        validatePersonalDetails(name, age, email);
+        setName(name);
+        setAge(age);
+        setEmail(email);
+        setCourse(course);
+        setStatus(status);
+    }
 }

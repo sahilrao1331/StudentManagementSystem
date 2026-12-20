@@ -5,12 +5,15 @@ import Model.Teacher;
 
 import java.util.ArrayList;
 
+import static Model.Person.decrementPersonCount;
+
 public class TeacherService {
     private static final ArrayList<Teacher> teachers = new ArrayList<>();
 
     public static String getTeacherNameInput() {
         System.out.println("Enter teacher name:");
-        return StudentService.InputUtil.input.next();
+        StudentService.InputUtil.input.nextLine();
+        return StudentService.InputUtil.input.nextLine();
     }
 
     public static int getTeacherAgeInput() {
@@ -90,10 +93,11 @@ public class TeacherService {
         }
 
         try {
-            teacher.setName(getTeacherNameInput());
-            teacher.setAge(getTeacherAgeInput());
-            teacher.setEmail(getTeacherEmailInput());
-            teacher.setStatus(getTeacherStatusInput());
+            String name = getTeacherNameInput();
+            int age = getTeacherAgeInput();
+            String email = getTeacherEmailInput();
+            TeacherStatus status = getTeacherStatusInput();
+            teacher.updateDetails(name, age, email, status);
             System.out.println("Teacher updated successfully!");
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
@@ -108,6 +112,7 @@ public class TeacherService {
         }
         teachers.remove(teacher);
         Teacher.decrementTeacherCount();
+        decrementPersonCount();
         System.out.println("Teacher deleted successfully!");
     }
 

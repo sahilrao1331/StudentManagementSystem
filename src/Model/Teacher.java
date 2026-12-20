@@ -29,6 +29,14 @@ public class Teacher extends Person {
         this.status = status;
     }
 
+    public void updateDetails(String name, int age, String email, TeacherStatus status) {
+        validatePersonalDetails(name, age, email);
+        setName(name);
+        setAge(age);
+        setEmail(email);
+        setStatus(status);
+    }
+
     public static int getTeacherCount() {
         return teacherCount;
     }
