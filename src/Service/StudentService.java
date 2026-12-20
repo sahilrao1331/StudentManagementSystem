@@ -1,7 +1,9 @@
 package Service;
+import java.util.Arrays;
 import java.util.Scanner;
 
 import Enums.StudentStatus;
+import Model.Address;
 import Model.Student;
 
 import java.util.ArrayList;
@@ -174,6 +176,29 @@ public static int searchIfStudentExistsWithPersonID(int personId){
         }
     }
     return -1;
+}
+
+public static void addStudentAddress(){
+    System.out.println("Enter Student Roll No:");
+    int rollNo= InputUtil.input.nextInt();
+    for(Student s:students){
+        if(s.getStudentId()==rollNo){
+            System.out.println("Enter Student Address:");
+            System.out.println("Enter City Name:");
+            InputUtil.input.nextLine();
+            String city = InputUtil.input.nextLine();
+            System.out.println("Enter City Pincode:");
+            int pincode = InputUtil.input.nextInt();
+            System.out.println("Enter Landmarks:");
+            InputUtil.input.nextLine();
+            String landmark = InputUtil.input.nextLine();
+            ArrayList<String> landmarks = new ArrayList<>(Arrays.asList(landmark.split(" ")));
+            s.setAddress(new Address(city,pincode,landmarks));
+            System.out.println("Student Address Added successfully!");
+            return;
+        }
+    }
+    System.out.println("Student Not Found");
 }
 
 public static class InputUtil{

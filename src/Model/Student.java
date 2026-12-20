@@ -1,7 +1,5 @@
 package Model;
 import Enums.StudentStatus;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Student extends Person {
 
@@ -10,6 +8,7 @@ public class Student extends Person {
     private static int studentCount;
     private static int count = 0;
     private String course;
+    private Address address;
 
     public Student(String studentName, int age, String course) {
         this(studentName, age, "",course);
@@ -83,5 +82,9 @@ public class Student extends Person {
         setEmail(email);
         setCourse(course);
         setStatus(status);
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
     }
 }

@@ -17,7 +17,8 @@ public class StudentConsoleHelper {
             System.out.println("5. Delete Student");
             System.out.println("6. Search Student By name");
             System.out.println("7. Student By Status");
-            System.out.println("8. Exit");
+            System.out.println("8. Add Student Address");
+            System.out.println("9. Exit");
             System.out.print("Enter your choice: ");
             int choice= InputUtil.input.nextInt();
             switch (choice)
@@ -44,6 +45,9 @@ public class StudentConsoleHelper {
                     studentByStatus();
                     break;
                 case 8:
+                    addStudentAddress();
+                    break;
+                case 9:
                     System.out.println("Bye, thanks for using!");
                     System.exit(0);
                 default:
