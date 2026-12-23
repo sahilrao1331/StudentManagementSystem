@@ -1,6 +1,9 @@
 package Enums;
 
 interface Printable {
+    default void show(){
+        System.out.println("Printing default constructor");
+    }
     void print();
 }
 
