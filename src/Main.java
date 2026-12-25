@@ -19,8 +19,7 @@ public class Main {
             System.out.println("3. Person Directory");
             System.out.println("4. Admin Dashboard");
             System.out.println("5. Exit");
-            System.out.print("Enter your choice: ");
-            int choice= InputUtil.input.nextInt();
+            int choice= InputUtil.readInt("Enter your choice:");
             switch (choice)
             {
                 case 1:

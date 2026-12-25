@@ -8,9 +8,7 @@ public class PersonDirectoryService {
         TeacherService.viewAllTeachers();
     }
     public static void searchAnyPersonByName(){
-        System.out.print("Enter Name: ");
-        StudentService.InputUtil.input.nextLine();
-        String name= StudentService.InputUtil.input.nextLine();
+        String name= StudentService.InputUtil.readLine("Enter Name:");
         boolean foundStudent=StudentService.searchStudentByName(name);
         boolean foundTeacher=TeacherService.searchTeacherByName(name);
         if (!foundStudent && !foundTeacher) {
@@ -18,8 +16,7 @@ public class PersonDirectoryService {
         }
     }
     public static void searchAnyPersonByEmail(){
-        System.out.print("Enter Email: ");
-        String email= StudentService.InputUtil.input.next();
+        String email= StudentService.InputUtil.readLine("Enter Email:");
         boolean foundStudent=StudentService.searchStudentByEmail(email);
         boolean foundTeacher=TeacherService.searchTeacherByEmail(email);
         if (!foundStudent && !foundTeacher) {
@@ -27,8 +24,7 @@ public class PersonDirectoryService {
         }
     }
     public static void searchAnyPersonById(){
-        System.out.print("Enter ID: ");
-        int personId = StudentService.InputUtil.input.nextInt();
+        int personId = StudentService.InputUtil.readInt("Enter ID:");
         int studentId = identifyStudentByPersonID(personId);
         if (studentId != -1) {
             StudentService.searchStudentById(studentId);
@@ -51,8 +47,7 @@ public class PersonDirectoryService {
     }
 
     public static void identifyPerson(){
-        System.out.print("Enter ID: ");
-        int personId = StudentService.InputUtil.input.nextInt();
+        int personId = StudentService.InputUtil.readInt("Enter ID:");
         int studentId = identifyStudentByPersonID(personId);
         if (studentId != -1) {
             System.out.println("Person Is Student");

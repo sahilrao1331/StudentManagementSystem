@@ -16,8 +16,7 @@ public class PersonDirectoryHelper {
             System.out.println("4. Find a person using their ID");
             System.out.println("5. Identify whether a person is a Student or Teacher");
             System.out.println("6. Exit");
-            System.out.print("Enter your choice: ");
-            int choice= InputUtil.input.nextInt();
+            int choice= InputUtil.readInt("Enter your choice:");
             switch (choice)
             {
                 case 1:

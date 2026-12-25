@@ -19,8 +19,7 @@ public class StudentConsoleHelper {
             System.out.println("7. Student By Status");
             System.out.println("8. Add Student Address");
             System.out.println("9. Exit");
-            System.out.print("Enter your choice: ");
-            int choice= InputUtil.input.nextInt();
+            int choice= InputUtil.readInt("Enter your choice:");
             switch (choice)
             {
                 case 1:

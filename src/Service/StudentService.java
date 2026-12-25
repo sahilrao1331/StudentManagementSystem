@@ -14,30 +14,22 @@ public class StudentService {
   private final static ArrayList<Student> students = new ArrayList<>();
 
 public static String getStudentNameInputs(){
-    System.out.println("Enter your student name:");
-    InputUtil.input.nextLine();
-    return InputUtil.input.nextLine();
+    return InputUtil.readLine("Enter your student name:");
 }
 public static int getStudentAgeInputs(){
-    System.out.println("Enter your student age:");
-    return InputUtil.input.nextInt();
+    return InputUtil.readInt("Enter your student age:");
 }
 public static String getStudentEmailInputs(){
-    System.out.println("Enter your student email:");
-    return InputUtil.input.next();
+    return InputUtil.readLine("Enter your student email:");
 }
 public static String getStudentCourseInputs(){
-    System.out.println("Enter your student course:");
-    return InputUtil.input.next();
+    return InputUtil.readLine("Enter your student course:");
 }
 public static StudentStatus getStudentStatusInputs(){
-    System.out.println("Enter Student Status:");
-    String status= InputUtil.input.next();
-    return StudentStatus.valueOf(status);
+    return InputUtil.readEnum("Enter Student Status:", StudentStatus.class);
 }
 public static int getStudentIDInputs(){
-    System.out.println("Enter Student ID:");
-    return InputUtil.input.nextInt();
+    return InputUtil.readInt("Enter Student ID:");
 }
 
 public static void registerStudent(){
@@ -87,8 +79,7 @@ public static void updateStudent(){
 
 }
 public static void deleteStudent(){
-    System.out.println("Enter Student Roll No:");
-    int rollNo= InputUtil.input.nextInt();
+    int rollNo= InputUtil.readInt("Enter Student Roll No:");
     for(Student s:students){
         if(s.getStudentId()==rollNo){
             students.remove(s);
@@ -179,20 +170,14 @@ public static int searchIfStudentExistsWithPersonID(int personId){
 }
 
 public static void addStudentAddress(){
-    System.out.println("Enter Student Roll No:");
-    int rollNo= InputUtil.input.nextInt();
+    int rollNo= InputUtil.readInt("Enter Student Roll No:");
     for(Student s:students){
         if(s.getStudentId()==rollNo){
             System.out.println("Enter Student Address:");
-            System.out.println("Enter City Name:");
-            InputUtil.input.nextLine();
-            String city = InputUtil.input.nextLine();
-            System.out.println("Enter City Pincode:");
-            int pincode = InputUtil.input.nextInt();
-            System.out.println("Enter Landmarks:");
-            InputUtil.input.nextLine();
-            String landmark = InputUtil.input.nextLine();
-            ArrayList<String> landmarks = new ArrayList<>(Arrays.asList(landmark.split(" ")));
+            String city = InputUtil.readLine("Enter City Name:");
+            int pincode = InputUtil.readInt("Enter City Pincode:");
+            String landmark = InputUtil.readLine("Enter Landmarks:");
+            ArrayList<String> landmarks = new ArrayList<>(Arrays.asList(landmark.split("\\s+")));
             s.setAddress(new Address(city,pincode,landmarks));
             System.out.println("Student Address Added successfully!");
             return;
@@ -202,7 +187,41 @@ public static void addStudentAddress(){
 }
 
 public static class InputUtil{
-    public final static Scanner input = new Scanner(System.in);
+    private static final Scanner input = new Scanner(System.in);
+
+    public static String readLine(String prompt) {
+        System.out.println(prompt);
+        return input.nextLine().trim();
+    }
+
+    public static int readInt(String prompt) {
+        while (true) {
+            System.out.println(prompt);
+            String value = input.nextLine().trim();
+            try {
+                return Integer.parseInt(value);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid whole number.");
+            }
+        }
+    }
+
+    public static <E extends Enum<E>> E readEnum(String prompt, Class<E> enumType) {
+        while (true) {
+            System.out.println(prompt);
+            String value = input.nextLine().trim();
+            for (E option : enumType.getEnumConstants()) {
+                if (option.name().equalsIgnoreCase(value)) {
+                    return option;
+                }
+            }
+            System.out.println("Invalid value. Enter one of: "
+                    + String.join(", ", Arrays.stream(enumType.getEnumConstants())
+                    .map(Enum::name)
+                    .toArray(String[]::new)));
+        }
+    }
+
 }
 
 }

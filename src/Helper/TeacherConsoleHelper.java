@@ -21,8 +21,7 @@ public class TeacherConsoleHelper {
             System.out.println("7. View Active and Inactive Teachers");
             System.out.println("8. Search Teachers By Name");
             System.out.println("9. Exit");
-            System.out.print("Enter your choice: ");
-            int choice = StudentService.InputUtil.input.nextInt();
+            int choice = StudentService.InputUtil.readInt("Enter your choice:");
 
             switch (choice) {
                 case 1:

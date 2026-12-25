@@ -11,29 +11,24 @@ public class TeacherService {
     private static final ArrayList<Teacher> teachers = new ArrayList<>();
 
     public static String getTeacherNameInput() {
-        System.out.println("Enter teacher name:");
-        StudentService.InputUtil.input.nextLine();
-        return StudentService.InputUtil.input.nextLine();
+        return StudentService.InputUtil.readLine("Enter teacher name:");
     }
 
     public static int getTeacherAgeInput() {
-        System.out.println("Enter teacher age:");
-        return StudentService.InputUtil.input.nextInt();
+        return StudentService.InputUtil.readInt("Enter teacher age:");
     }
 
     public static String getTeacherEmailInput() {
-        System.out.println("Enter teacher email:");
-        return StudentService.InputUtil.input.next();
+        return StudentService.InputUtil.readLine("Enter teacher email:");
     }
 
     public static int getTeacherIdInput() {
-        System.out.println("Enter teacher ID:");
-        return StudentService.InputUtil.input.nextInt();
+        return StudentService.InputUtil.readInt("Enter teacher ID:");
     }
 
     public static TeacherStatus getTeacherStatusInput() {
-        System.out.println("Enter employment status (Active/Inactive):");
-        return TeacherStatus.valueOf(StudentService.InputUtil.input.next());
+        return StudentService.InputUtil.readEnum(
+                "Enter employment status (Active/Inactive):", TeacherStatus.class);
     }
 
     public static void registerTeacher() {
