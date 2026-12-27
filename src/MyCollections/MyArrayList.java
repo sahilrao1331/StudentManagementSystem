@@ -3,6 +3,8 @@ package MyCollections;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.NoSuchElementException;
+import java.util.Objects;
 
 public class MyArrayList<E> implements MyList<E>{
     Object[] elementData  ;
@@ -19,6 +21,7 @@ public class MyArrayList<E> implements MyList<E>{
             elementData = null;
         }else if (initialCapacity > 0) {
             elementData = new Object[initialCapacity];
+            capacity = initialCapacity;
         }
         else{
             throw new IllegalArgumentException();
@@ -27,6 +30,7 @@ public class MyArrayList<E> implements MyList<E>{
     public MyArrayList(Collection<? extends E> c) {
         Object [] a = c.toArray();
        if((size=a.length)!=0) {
+           capacity = size;
            if(c.getClass()!= ArrayList.class) {
                elementData = a;
            }
@@ -55,17 +59,13 @@ public class MyArrayList<E> implements MyList<E>{
 
     @Override
     public void add(int index, E e) {
-        checkIndexInRange(index);
-        if(size==capacity )
+        checkInsertionIndex(index);
+        if (size == capacity) {
             increaseCapacity();
-        for(int i=index;i<size;i++) {
-            E temp = elementData(i);
-            elementData[i] = e;
-            e = temp;
         }
-        elementData[size] = e;
+        System.arraycopy(elementData, index, elementData, index + 1, size - index);
+        elementData[index] = e;
         size++;
-
     }
 
     @Override
@@ -83,7 +83,7 @@ public class MyArrayList<E> implements MyList<E>{
     @Override
     public int indexOf(E e) {
         for(int i=0;i<size;i++) {
-            if(elementData[i].equals(e)) {
+            if(Objects.equals(elementData[i], e)) {
                 return i;
             }
         }
@@ -93,7 +93,7 @@ public class MyArrayList<E> implements MyList<E>{
     @Override
     public int lastIndexOf(E e) {
         for(int i=size-1;i>=0;i--) {
-            if(elementData[i].equals(e)) {
+            if(Objects.equals(elementData[i], e)) {
                 return i;
             }
         }
@@ -102,7 +102,11 @@ public class MyArrayList<E> implements MyList<E>{
 
     @Override
     public MySequencedCollection<E> reverse() {
-        return null;
+        MyArrayList<E> reversed = new MyArrayList<>(size);
+        for (int i = size - 1; i >= 0; i--) {
+            reversed.addLast(elementData(i));
+        }
+        return reversed;
     }
 
     @Override
@@ -131,11 +135,17 @@ public class MyArrayList<E> implements MyList<E>{
 
     @Override
     public E removeFirst() {
+        if (isEmpty()) {
+            throw new NoSuchElementException();
+        }
         return remove(0);
     }
 
     @Override
     public E removeLast() {
+        if (isEmpty()) {
+            throw new NoSuchElementException();
+        }
         return remove(size-1);
     }
 
@@ -160,8 +170,12 @@ public class MyArrayList<E> implements MyList<E>{
 
     @Override
     public boolean contains(E e) {
+        return containsElement(e);
+    }
+
+    private boolean containsElement(Object element) {
         for(int i=0;i<size;i++) {
-            if(elementData[i].equals(e)) {
+            if(Objects.equals(elementData[i], element)) {
                 return true;
             }
         }
@@ -170,65 +184,148 @@ public class MyArrayList<E> implements MyList<E>{
 
     @Override
     public boolean remove(E e) {
+        for(int i=0;i<size;i++) {
+           if(Objects.equals(elementData[i], e)) {
+               remove(i);
+               return true;
+           }
+        }
         return false;
     }
 
     @Override
     public boolean containsAll(MyCollection<?> c) {
-        return false;
+        for (Object element : c.toArray()) {
+            if (!containsElement(element)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
     public boolean addAll(MyCollection<? extends E> c) {
-        return false;
+        Object[] elements = c.toArray();
+        if (elements.length == 0) {
+            return false;
+        }
+
+        int minCapacity = size + elements.length;
+        if (elementData == null || elementData.length < minCapacity) {
+            int oldCapacity = elementData == null ? 0 : elementData.length;
+            int newCapacity = Math.max(minCapacity, Math.max(DEFAULT_INITIAL_CAPACITY, oldCapacity + oldCapacity / 2));
+            elementData = elementData == null
+                    ? new Object[newCapacity]
+                    : Arrays.copyOf(elementData, newCapacity);
+        }
+        capacity = elementData.length;
+        System.arraycopy(elements, 0, elementData, size, elements.length);
+        size = minCapacity;
+        return true;
     }
 
     @Override
     public boolean removeAll(Collection<? extends E> c) {
-        return false;
+        Objects.requireNonNull(c);
+        boolean modified = false;
+        for (int i = 0; i < size; ) {
+            if (c.contains(elementData[i])) {
+                remove(i);
+                modified = true;
+            } else {
+                i++;
+            }
+        }
+        return modified;
     }
 
     @Override
     public Object[] toArray() {
-        return new Object[0];
+        return size == 0 ? new Object[0] : Arrays.copyOf(elementData, size);
     }
 
     @Override
-    public <T> T[] toArray(T[] t) {
-        return null;
+    public <T> T[] toArray(T[] a) {
+        if (a.length < size)
+            // Make a new array of a's runtime type, but my contents:
+            return (T[]) Arrays.copyOf(elementData, size, a.getClass());
+        if (size > 0) {
+            System.arraycopy(elementData, 0, a, 0, size);
+        }
+        if (a.length > size)
+            a[size] = null;
+        return a;
     }
 
     @Override
     public boolean retainAll(Collection<?> c) {
-        return false;
+        Objects.requireNonNull(c);
+        boolean modified = false;
+        for (int i = 0; i < size; ) {
+            if (!c.contains(elementData[i])) {
+                remove(i);
+                modified = true;
+            } else {
+                i++;
+            }
+        }
+        return modified;
     }
 
     @Override
     public void clear() {
-
+       elementData = new Object[0];
+       size = 0;
+       capacity = 0;
     }
 
     @Override
     public MyIterator<E> iterator() {
-        return null;
+        return new MyIterator<E>(){
+            private int position=0;
+            private int lastReturned=-1;
+
+            @Override
+            public boolean hasNext() {
+                return position<size;
+            }
+
+            @Override
+            public E next() {
+                if (!hasNext()) {
+                    throw new NoSuchElementException();
+                }
+                lastReturned = position;
+                return elementData(position++);
+            }
+
+            @Override
+            public void remove() {
+                if (lastReturned < 0) {
+                    throw new IllegalStateException();
+                }
+                MyArrayList.this.remove(lastReturned);
+                position = lastReturned;
+                lastReturned = -1;
+            }
+        };
     }
 
     public void increaseCapacity() {
-        if (capacity == 0) {
-            capacity = DEFAULT_INITIAL_CAPACITY;
-        } else {
-            capacity += capacity / 2;
-        }
-        elementData = Arrays.copyOf(elementData, capacity);
+        int newCapacity = Math.max(DEFAULT_INITIAL_CAPACITY, capacity + Math.max(1, capacity / 2));
+        elementData = elementData == null
+                ? new Object[newCapacity]
+                : Arrays.copyOf(elementData, newCapacity);
+        capacity = newCapacity;
     }
 
     public void ensureCapacity(int capacity)
     {
-        if(this.capacity>=capacity) {
-            return;
-        }
-        else{
-            elementData = Arrays.copyOf(elementData,capacity);
+        if (this.capacity < capacity) {
+            elementData = elementData == null
+                    ? new Object[capacity]
+                    : Arrays.copyOf(elementData, capacity);
+            this.capacity = capacity;
         }
     }
 
@@ -236,6 +333,12 @@ public class MyArrayList<E> implements MyList<E>{
     {
         if(index>=size||index<0)
         {
+            throw new IndexOutOfBoundsException();
+        }
+    }
+
+    private void checkInsertionIndex(int index) {
+        if (index < 0 || index > size) {
             throw new IndexOutOfBoundsException();
         }
     }
