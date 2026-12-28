@@ -32,7 +32,7 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
     }
 
     @Override
-    public Object put(Object key, Object value) {
+    public V put(Object key, Object value) {
         return null;
     }
 
@@ -47,12 +47,12 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
     }
 
     @Override
-    public Set keySet() {
+    public Set<K> keySet() {
         return Set.of();
     }
 
     @Override
-    public Collection values() {
+    public Collection<V> values() {
         return List.of();
     }
 
@@ -62,7 +62,7 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
     }
 
     @Override
-    public void putAll(MyMap map) {
+    public void putAll(MyMap<? extends K,? extends V> map) {
 
     }
 
