@@ -12,19 +12,24 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
 
 
     MyHashMap() {
-        capacity = 16;
+        this(16);
     }
 
     MyHashMap(int capacity){
+        if(capacity < 0){
+            throw new IllegalArgumentException();
+        }
         this.capacity = capacity;
+        table = (Node<K,V>[]) new Node[capacity];
     }
 
     MyHashMap(MyMap<? extends K, ? extends V> map){
 
+
     }
 
     static int hash(Object key){
-return (key == null) ? 0 : (key.hashCode()) ^ (key.hashCode() >>> 16);
+        return (key == null) ? 0 : (key.hashCode()) ^ (key.hashCode() >>> 16);
     }
 
     public int getCapacity() {
@@ -33,24 +38,37 @@ return (key == null) ? 0 : (key.hashCode()) ^ (key.hashCode() >>> 16);
 
     @Override
     public int size() {
-        return 0;
+        return size;
     }
 
     @Override
     public boolean isEmpty() {
-        return false;
+        return size==0;
     }
 
     @Override
     public boolean containsKey(Object key) {
+        if (key == null)
+            throw new NullPointerException();
         int hash = hash(key);
         int index = hash % capacity;
-        return index<size && index>=0 && table[index] != null;
+        if(table[index] == null){
+            return false;
+        }
+        Node<K,V> node = table[index];
+        while(node != null){
+            if(node.key.equals(key)){
+                return true;
+            }
+            node = node.next;
+        }
+        return false;
     }
 
     @Override
     public boolean containsValue(Object value) {
-        return false;
+
+            return false;
     }
 
     @Override
@@ -96,14 +114,16 @@ return (key == null) ? 0 : (key.hashCode()) ^ (key.hashCode() >>> 16);
 
         while(e.next != null) {
             if(e.key.equals(key)) {
+                V old = e.value;
                 e.value = value;
-                return e.value;
+                return old;
             }
             e=e.next;
         }
         if(e.key.equals(key)){
+            V old = e.value;
             e.value = value;
-            return e.value;
+            return old;
         }
         e.next = new Node<>(key,value);
         size++;
@@ -112,12 +132,42 @@ return (key == null) ? 0 : (key.hashCode()) ^ (key.hashCode() >>> 16);
 
     @Override
     public V remove(Object key) {
+        if (key == null) {
+            throw new NullPointerException();
+        }
+
+        int hash = hash(key);
+        int index = hash % capacity;
+
+        if (index >= capacity || index < 0 || table[index] == null) {
+            return null;
+        }
+
+        Node<K, V> current = table[index];
+        Node<K, V> previous = null;
+
+        while (current != null) {
+            if (current.key.equals(key)) {
+                if (previous == null) {
+                    table[index] = current.next;
+                } else {
+                    previous.next = current.next;
+                }
+
+                size--;
+                return current.value;
+            }
+
+            previous = current;
+            current = current.next;
+        }
+
         return null;
     }
 
     @Override
     public void clear() {
-        table = null;
+        Arrays.fill(table, null);
         size = 0;
     }
 
