@@ -1,9 +1,6 @@
 package MyMap;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class MyHashMap<K,V> implements MyMap<K,V> {
     private Node<K,V>[] table;
@@ -24,7 +21,12 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
     }
 
     MyHashMap(MyMap<? extends K, ? extends V> map){
-
+        Set<? extends Entry<? extends K, ? extends V>> set = map.entrySet();
+        for(Entry<? extends K, ? extends V> entry : set){
+            put(entry.getKey(), entry.getValue());
+        }
+        this.capacity = set.size();
+        size = set.size();
 
     }
 
@@ -68,7 +70,16 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
     @Override
     public boolean containsValue(Object value) {
 
-            return false;
+           for(int i=0;i<getCapacity();i++){
+               Node<K,V> node = table[i];
+               while(node != null){
+                   if(Objects.equals(node.value,value)){
+                       return true;
+                   }
+                   node = node.next;
+               }
+           }
+           return false;
     }
 
     @Override
@@ -173,22 +184,54 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
 
     @Override
     public Set<K> keySet() {
-        return Set.of();
+        Set<K> set = new HashSet<>();
+        for(int i=0;i<capacity;i++){
+            Node<K,V> node = table[i];
+            while(node != null){
+                set.add(node.key);
+                node = node.next;
+            }
+        }
+        return set;
     }
 
     @Override
     public Collection<V> values() {
-        return List.of();
+        List<V> list = new ArrayList<>();
+        for(int i=0;i<capacity;i++){
+            Node<K,V> node = table[i];
+            while(node != null){
+                list.add(node.value);
+                node = node.next;
+            }
+        }
+        return list;
     }
 
     @Override
     public Set<Entry<K,V>> entrySet() {
-        return Set.of();
+        Set<Entry<K,V>> set = new HashSet<>();
+        for(int i=0;i<capacity;i++){
+            Node<K,V> node = table[i];
+            while(node != null){
+                set.add(node);
+                node = node.next;
+            }
+        }
+        return set;
     }
 
     @Override
     public void putAll(MyMap<? extends K,? extends V> map) {
-
+        Set<? extends Entry<? extends K, ? extends V>> set = map.entrySet();
+        for(Entry<? extends K, ? extends V> entry : set){
+            if(size == capacity){
+                capacity += capacity/2;
+                table = Arrays.copyOf(table, capacity);
+            }
+            put(entry.getKey(), entry.getValue());
+            size++;
+        }
     }
 
     private static class Node<K,V> implements MyMap.Entry<K,V> {
