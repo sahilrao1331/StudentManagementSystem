@@ -3,30 +3,49 @@ package MyMap;
 import java.util.*;
 
 public class MyHashMap<K,V> implements MyMap<K,V> {
+    private static final int DEFAULT_INITIAL_CAPACITY = 16;
     private Node<K,V>[] table;
     private int size;
     private int capacity;
 
 
     MyHashMap() {
-        this(16);
+        this(DEFAULT_INITIAL_CAPACITY);
     }
 
     MyHashMap(int capacity){
         if(capacity < 0){
             throw new IllegalArgumentException();
         }
-        this.capacity = capacity;
-        table = (Node<K,V>[]) new Node[capacity];
+        if(capacity > DEFAULT_INITIAL_CAPACITY) {
+            this.capacity = capacity;
+        }
+        else{
+            this.capacity = DEFAULT_INITIAL_CAPACITY;
+        }
+        table = (Node<K,V>[]) new Node[this.capacity];
     }
 
     MyHashMap(MyMap<? extends K, ? extends V> map){
-        Set<? extends Entry<? extends K, ? extends V>> set = map.entrySet();
-        for(Entry<? extends K, ? extends V> entry : set){
-            put(entry.getKey(), entry.getValue());
+        if(map == null){
+            throw new NullPointerException();
         }
-        this.capacity = set.size();
-        size = set.size();
+        if(map.size() == 0){
+            this.capacity = DEFAULT_INITIAL_CAPACITY;
+            table = (Node<K,V>[]) new Node[this.capacity];
+        }
+        else {
+            Set<? extends Entry<? extends K, ? extends V>> set = map.entrySet();
+            if(set.size() > 16)
+                this.capacity = set.size();
+            else{
+                this.capacity = DEFAULT_INITIAL_CAPACITY;
+            }
+            table = (Node<K, V>[]) new Node[capacity];
+            for (Entry<? extends K, ? extends V> entry : set) {
+                put(entry.getKey(), entry.getValue());
+            }
+        }
 
     }
 
@@ -223,14 +242,14 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
 
     @Override
     public void putAll(MyMap<? extends K,? extends V> map) {
+        if(map == null){
+            throw new NullPointerException();
+        }
+        if(this == map)
+            return;
         Set<? extends Entry<? extends K, ? extends V>> set = map.entrySet();
         for(Entry<? extends K, ? extends V> entry : set){
-            if(size == capacity){
-                capacity += capacity/2;
-                table = Arrays.copyOf(table, capacity);
-            }
             put(entry.getKey(), entry.getValue());
-            size++;
         }
     }
 
