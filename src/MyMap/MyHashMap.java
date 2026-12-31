@@ -4,14 +4,17 @@ import java.util.*;
 
 public class MyHashMap<K,V> implements MyMap<K,V> {
     private static final int DEFAULT_INITIAL_CAPACITY = 16;
-    private Node<K,V>[] table;
+    private Node<K,V>[] table = null;
     private int size;
     private int capacity;
+    private final static double DEFAULT_LOAD_FACTOR = 0.75;
+    private int threshold;
+    private double loadFactor = DEFAULT_LOAD_FACTOR;
 
 
-    MyHashMap() {
-        this(DEFAULT_INITIAL_CAPACITY);
-    }
+//    MyHashMap() {
+//        this(DEFAULT_INITIAL_CAPACITY);
+//    }
 
     MyHashMap(int capacity){
         if(capacity < 0){
@@ -23,30 +26,84 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
         else{
             this.capacity = DEFAULT_INITIAL_CAPACITY;
         }
-        table = (Node<K,V>[]) new Node[this.capacity];
+        threshold = (int) (capacity * DEFAULT_LOAD_FACTOR);
+    }
+
+    MyHashMap(int capacity, double loadFactor){
+        if(capacity < 0){
+            throw new IllegalArgumentException();
+        }
+        if(capacity < DEFAULT_INITIAL_CAPACITY){
+            this.capacity = DEFAULT_INITIAL_CAPACITY;
+        }
+        else{
+            this.capacity = capacity;
+        }
+        this.loadFactor = loadFactor;
+        this.threshold = (int) (this.capacity * this.loadFactor);
     }
 
     MyHashMap(MyMap<? extends K, ? extends V> map){
         if(map == null){
             throw new NullPointerException();
         }
-        if(map.size() == 0){
-            this.capacity = DEFAULT_INITIAL_CAPACITY;
-            table = (Node<K,V>[]) new Node[this.capacity];
-        }
-        else {
+        if(!map.isEmpty()) {
             Set<? extends Entry<? extends K, ? extends V>> set = map.entrySet();
-            if(set.size() > 16)
+            if(set.size() > DEFAULT_INITIAL_CAPACITY)
                 this.capacity = set.size();
             else{
                 this.capacity = DEFAULT_INITIAL_CAPACITY;
             }
+            threshold = (int) (capacity * loadFactor);
             table = (Node<K, V>[]) new Node[capacity];
             for (Entry<? extends K, ? extends V> entry : set) {
                 put(entry.getKey(), entry.getValue());
             }
         }
 
+    }
+
+    public V put(K key, V value) {
+        if(key==null) {
+            throw new NullPointerException();
+        }
+        if(table==null) {
+            capacity =  DEFAULT_INITIAL_CAPACITY;
+            threshold = (int) (capacity * loadFactor);
+            table = (Node<K, V>[]) new Node[capacity];
+        }
+        else if(size >= threshold){
+                 capacity = capacity*2;
+                 threshold = (int) (capacity * loadFactor);
+                 table = Arrays.copyOf(table, capacity);
+        }
+        int hash = hash(key);
+        int index = hash % capacity;
+
+        Node <K,V> e = table[index];
+        if (e==null){
+            e = new Node<>(key,value);
+            table[index] = e;
+            size++;
+            return e.value;
+        }
+
+        while(e.next != null) {
+            if(e.key.equals(key)) {
+                V old = e.value;
+                e.value = value;
+                return old;
+            }
+            e=e.next;
+        }
+        if(e.key.equals(key)){
+            V old = e.value;
+            e.value = value;
+            return old;
+        }
+        e.next = new Node<>(key,value);
+        size++;
+        return e.next.value;
     }
 
     static int hash(Object key){
@@ -120,44 +177,6 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
         }
         return e.key.equals(key)?e.value:null;
 
-    }
-
-    @Override
-    public V put(K key, V value) {
-        if(key==null) {
-            throw new NullPointerException();
-        }
-        if(size == capacity){
-            capacity += capacity/2;
-            table = Arrays.copyOf(table, capacity);
-        }
-        int hash = hash(key);
-        int index = hash % capacity;
-
-        Node <K,V> e = table[index];
-        if (e==null){
-            e = new Node<>(key,value);
-            table[index] = e;
-            size++;
-            return e.value;
-        }
-
-        while(e.next != null) {
-            if(e.key.equals(key)) {
-                V old = e.value;
-                e.value = value;
-                return old;
-            }
-            e=e.next;
-        }
-        if(e.key.equals(key)){
-            V old = e.value;
-            e.value = value;
-            return old;
-        }
-        e.next = new Node<>(key,value);
-        size++;
-        return e.next.value;
     }
 
     @Override
