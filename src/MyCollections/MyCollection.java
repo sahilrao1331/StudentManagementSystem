@@ -16,5 +16,4 @@ public interface MyCollection<E> extends MyIterable<E>{
     <T> T[] toArray(T[] t);
     boolean retainAll(Collection<?> c);
     void clear();
-
 }
