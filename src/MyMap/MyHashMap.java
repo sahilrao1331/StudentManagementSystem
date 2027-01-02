@@ -66,34 +66,35 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
        if(table==null) {
            table = (Node<K, V>[]) new Node[capacity];
        }
-       if (size >= threshold && !containsKey(key)) {
-           resize();
-       }
        int hash = hash(key);
        int index = Math.floorMod(hash, capacity);
-       Node <K,V> e = table[index];
-       if (e==null){
-           e = new Node<>(key,value);
-           table[index] = e;
-           size++;
-           return e.value;
-       }
-       while(e.next != null) {
-           if(e.key.equals(key)) {
-               V old = e.value;
-               e.value = value;
+       Node <K,V> node=table[index];
+       while(node!=null)
+       {
+           if(node.key.equals(key)) {
+               V old = node.value;
+               node.value = value;
                return old;
            }
-           e=e.next;
+           node=node.next;
        }
-       if(e.key.equals(key)){
-           V old = e.value;
-           e.value = value;
-           return old;
+       if(size>=threshold)
+       {
+           resize();
        }
-       e.next = new Node<>(key,value);
+       index = Math.floorMod(hash, capacity);
+       node = table[index];
+
+       if (node == null) {
+           table[index] = new Node<>(key, value);
+       } else {
+           while (node.next != null) {
+               node = node.next;
+           }
+           node.next = new Node<>(key, value);
+       }
        size++;
-       return e.next.value;
+       return value;
    }
    static int hash(Object key){
        return (key == null) ? 0 : (key.hashCode()) ^ (key.hashCode() >>> 16);
