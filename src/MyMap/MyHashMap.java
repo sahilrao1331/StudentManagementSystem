@@ -13,6 +13,7 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
    {
        this(DEFAULT_INITIAL_CAPACITY);
    }
+
    MyHashMap(int capacity){
        if(capacity < 0){
            throw new IllegalArgumentException();
@@ -25,6 +26,7 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
        }
        threshold = (int) (this.capacity * loadFactor);
    }
+
    MyHashMap(int capacity, double loadFactor){
        if(capacity < 0 || loadFactor<=0 || loadFactor>1){
            throw new IllegalArgumentException();
@@ -38,6 +40,7 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
        this.loadFactor = loadFactor;
        threshold = (int) (this.capacity * this.loadFactor);
    }
+
    @SuppressWarnings("unchecked")
    MyHashMap(MyMap<? extends K, ? extends V> map){
        if(map == null){
@@ -58,7 +61,9 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
            threshold = (int) (capacity * loadFactor);
        }
    }
+
    @SuppressWarnings("unchecked")
+
    public V put(K key, V value) {
        if(key==null) {
            throw new NullPointerException();
@@ -96,20 +101,25 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
        size++;
        return value;
    }
+
    static int hash(Object key){
        return (key == null) ? 0 : (key.hashCode()) ^ (key.hashCode() >>> 16);
    }
+
    public int getCapacity() {
        return capacity;
    }
+
    @Override
    public int size() {
        return size;
    }
+
    @Override
    public boolean isEmpty() {
        return size==0;
    }
+
    @Override
    public boolean containsKey(Object key) {
        if (key == null)
@@ -146,28 +156,32 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
        if (key == null) {
            throw new NullPointerException();
        }
-       int hash = hash(key);
-       int index = Math.floorMod(hash, capacity);
-       if (index>=capacity || index<0 || table[index] == null) {
+       if(table==null){
            return null;
        }
-       Node<K,V> e = table[index];
-       while(e.next != null) {
-           if(e.key.equals(key)) {
-               return e.value;
+       int hash = hash(key);
+       int index = Math.floorMod(hash, capacity);
+       Node<K,V> node = table[index];
+       while(node != null) {
+           if(node.key.equals(key)) {
+               return node.value;
            }
-           e = e.next;
+           node = node.next;
        }
-       return e.key.equals(key)?e.value:null;
+       return null;
    }
+
    @Override
    public V remove(Object key) {
        if (key == null) {
            throw new NullPointerException();
        }
+       if(table==null){
+           return null;
+       }
        int hash = hash(key);
        int index = Math.floorMod(hash, capacity);
-       if (index >= capacity || index < 0 || table[index] == null) {
+       if (table[index] == null) {
            return null;
        }
        Node<K, V> current = table[index];
