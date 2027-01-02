@@ -8,8 +8,9 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
    private final static double DEFAULT_LOAD_FACTOR = 0.75;
    private int threshold;
    private double loadFactor = DEFAULT_LOAD_FACTOR;
- 
-           MyHashMap() {
+
+   MyHashMap()
+   {
        this(DEFAULT_INITIAL_CAPACITY);
    }
    MyHashMap(int capacity){
@@ -22,49 +23,54 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
        else{
            this.capacity = DEFAULT_INITIAL_CAPACITY;
        }
+       threshold = (int) (this.capacity * loadFactor);
    }
    MyHashMap(int capacity, double loadFactor){
        if(capacity < 0 || loadFactor<=0 || loadFactor>1){
            throw new IllegalArgumentException();
        }
-       if(capacity < DEFAULT_INITIAL_CAPACITY){
-           this.capacity = DEFAULT_INITIAL_CAPACITY;
-       }
-       else{
+       if(capacity > DEFAULT_INITIAL_CAPACITY){
            this.capacity = capacity;
        }
+       else{
+           this.capacity = DEFAULT_INITIAL_CAPACITY;
+       }
        this.loadFactor = loadFactor;
+       threshold = (int) (this.capacity * this.loadFactor);
    }
+   @SuppressWarnings("unchecked")
    MyHashMap(MyMap<? extends K, ? extends V> map){
        if(map == null){
            throw new NullPointerException();
        }
-       this.capacity=DEFAULT_INITIAL_CAPACITY;
        if(!map.isEmpty()) {
            Set<? extends Entry<? extends K, ? extends V>> set = map.entrySet();
-           capacity = set.size()<DEFAULT_INITIAL_CAPACITY ? DEFAULT_INITIAL_CAPACITY: set.size();
+           int expectedSize = set.size();
+           capacity = Math.max(DEFAULT_INITIAL_CAPACITY, (int) Math.ceil(expectedSize / loadFactor));
            threshold = (int) (capacity * loadFactor);
-           table = (Node<K, V>[]) new Node[capacity];
+           table = (Node<K,V>[]) new Node[capacity];
            for (Entry<? extends K, ? extends V> entry : set) {
                put(entry.getKey(), entry.getValue());
            }
        }
+       else{
+           capacity = DEFAULT_INITIAL_CAPACITY;
+           threshold = (int) (capacity * loadFactor);
+       }
    }
+   @SuppressWarnings("unchecked")
    public V put(K key, V value) {
        if(key==null) {
            throw new NullPointerException();
        }
        if(table==null) {
-           threshold = (int) (capacity * loadFactor);
            table = (Node<K, V>[]) new Node[capacity];
-       } else
-       if(size >= threshold){
-            capacity = capacity*2;
-            threshold = (int) (capacity * loadFactor);
-            table = Arrays.copyOf(table, capacity);
+       }
+       if (size >= threshold && !containsKey(key)) {
+           resize();
        }
        int hash = hash(key);
-       int index = hash % capacity;
+       int index = Math.floorMod(hash, capacity);
        Node <K,V> e = table[index];
        if (e==null){
            e = new Node<>(key,value);
@@ -108,7 +114,7 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
        if (key == null)
            throw new NullPointerException();
        int hash = hash(key);
-       int index = hash % capacity;
+       int index = Math.floorMod(hash, capacity);
        if(table[index] == null){
            return false;
        }
@@ -140,7 +146,7 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
            throw new NullPointerException();
        }
        int hash = hash(key);
-       int index = hash % capacity;
+       int index = Math.floorMod(hash, capacity);
        if (index>=capacity || index<0 || table[index] == null) {
            return null;
        }
@@ -159,7 +165,7 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
            throw new NullPointerException();
        }
        int hash = hash(key);
-       int index = hash % capacity;
+       int index = Math.floorMod(hash, capacity);
        if (index >= capacity || index < 0 || table[index] == null) {
            return null;
        }
@@ -233,6 +239,27 @@ public class MyHashMap<K,V> implements MyMap<K,V> {
            put(entry.getKey(), entry.getValue());
        }
    }
+    @SuppressWarnings("unchecked")
+    private void resize() {
+        capacity *= 2;
+        threshold = (int) (capacity * loadFactor);
+
+        Node<K,V>[] oldTable = table;
+        table = (Node<K,V>[]) new Node[capacity];
+
+        for (Node<K,V> node : oldTable) {
+            while (node != null) {
+                Node<K,V> next = node.next;
+
+                int index = hash(node.key) % capacity;
+
+                node.next = table[index];
+                table[index] = node;
+
+                node = next;
+            }
+        }
+    }
    private static class Node<K,V> implements MyMap.Entry<K,V> {
        K key;
        V value;
